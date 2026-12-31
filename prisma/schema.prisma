@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id       Int      @id @default(autoincrement())
+  githubId String   @unique @map("github_id")
+  username String
+  people   Person[]
+
+  @@map("users")
+}
+
+model Person {
+  id       Int      @id @default(autoincrement())
+  userId   Int      @map("user_id")
+  name     String
+  isHidden Boolean  @default(false) @map("is_hidden")
+  isSample Boolean  @default(false) @map("is_sample")
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  records  Record[]
+
+  @@unique([userId, name])
+  @@map("people")
+}
+
+model Record {
+  id       Int     @id @default(autoincrement())
+  personId Int     @map("person_id")
+  year     Int
+  amount   Int
+  met      Boolean
+  person   Person  @relation(fields: [personId], references: [id], onDelete: Cascade)
+
+  @@unique([personId, year])
+  @@map("records")
+}
