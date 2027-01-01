@@ -64,10 +64,10 @@ auth.get('/auth/github/callback', async (c) => {
     headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
     body: JSON.stringify({ client_id: env.clientId, client_secret: env.clientSecret, code }),
   });
-  const { access_token } = (await tokenRes.json()) as { access_token?: string };
+  const { access_token } = (await tokenRes.json()) as { access_token?: string }
   if (!access_token) return c.redirect('/login');
 
-  const userRes = await fetch('https://github.com/user', {
+  const userRes = await fetch('https://api.github.com/user', {
     headers: { Authorization: `Bearer ${access_token}`, 'User-Agent': 'otoshidama' },
   });
   if (!userRes.ok) return c.redirect('/login');

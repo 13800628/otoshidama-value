@@ -1,6 +1,5 @@
 import { serve } from "@hono/node-server";
-import { Hono } from "hono";
-const app = new Hono();
+import { app } from "./app.js";
 
 app.get("/", (c) =>
   c.html(
