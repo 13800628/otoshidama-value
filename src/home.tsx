@@ -35,10 +35,10 @@ async function renderHome(c: Context<Env>, error?: string, name = '') {
   });
   // pは人の情報に記録の配列がついたもの
   // {id, userId, name, isHidden, isSample, records{id, personId, year, amount, met}}
-  const rows = people.map((p) => ({
-    ...p,
+  const rows = people.map((personDetails) => ({
+    ...personDetails,
     // rはrecordsの一件分のこと
-      result: calcExpectation(p.records.filter((r) => r.year < target)),
+      result: calcExpectation(personDetails.records.filter((oneRecord) => oneRecord.year < target)),
     }))
 
   const total = { met: 0, unmet: 0 };
