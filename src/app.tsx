@@ -1,13 +1,15 @@
-import { Hono } from 'hono'
-import { csrf } from 'hono/csrf'
-import { auth, requireAuth } from './auth.js'
-import { env } from './env.js'
+import { Hono } from 'hono';
+import { csrf } from 'hono/csrf';
+import { auth, requireAuth } from './auth.js';
+import { env } from './env.js';
+import { home } from './home.js';
 
 
 export const app = new Hono();
 
 app.use(csrf({ origin: env.appUrl }));
 app.route('/', auth);
+app.route('/', home);
 
 app.get('/', requireAuth, (c) =>
   c.html(
